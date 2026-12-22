@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Store</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.0.0/jquery.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f8f5f0;
+            color: #222;
+        }
+
+        /* Navbar */
+        nav {
+            background: #222;
+            color: white;
+            padding: 18px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h2 {
+            color: #e9ae70;
+        }
+
+        nav button {
+            background: none;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        /* Sale Banner */
+        .sale {
+            background: #e9b77e;
+            padding: 14px;
+            text-align: center;
+            position: relative;
+        }
+
+        #btn1 {
+            position: absolute;
+            right: 15px;
+            top: 12px;
+            border: none;
+            background: none;
+            font-size: 23px;
+            cursor: pointer;
+        }
+
+        /* Hero */
+        .hero {
+            background: #dfd3c2;
+            text-align: center;
+            padding: 55px 15px;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        /* Products */
+        .products {
+            padding: 35px 20px 45px;
+            text-align: center;
+        }
+
+        .products h2 {
+            font-size: 26px;
+        }
+
+        .product-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 28px;
+            margin-top: 25px;
+        }
+
+        .card {
+            background: white;
+            width: 220px;
+            padding: 12px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #00000018;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .card h3 {
+            margin: 14px 0;
+        }
+
+        .price {
+            color: #c77927;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .description {
+            margin-bottom: 10px;
+        }
+
+        .more {
+            display: none;
+            color: #555;
+            margin: 10px 0;
+        }
+
+        .read {
+            background: none;
+            border: none;
+            color: #bd711e;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 25px 10px;
+            line-height: 27px;
+        }
+
+        /* Mobile Responsive */
+        @media(max-width: 600px) {
+            nav {
+                padding: 15px;
+            }
+
+            nav h2 {
+                font-size: 20px;
+            }
+
+            .hero h1 {
+                font-size: 25px;
+            }
+
+            .product-container {
+                gap: 20px;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 320px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <h2>FASHION STORE</h2>
+        <button id="categoryBtn">☰ Categories</button>
+    </nav>
+
+    <!-- Categories -->
+    <div id="categories" style="display:none; background:#333; color:white; padding:15px; text-align:center;">
+        <a href="#products" style="color:white; margin:15px;">Shirts</a>
+        <a href="#products" style="color:white; margin:15px;">Jeans</a>
+        <a href="#products" style="color:white; margin:15px;">Shoes</a>
+    </div>
+
+    <!-- Sale Banner -->
+    <div class="sale" id="sale">
+        <button id="btn1">×</button>
+        <h4>MEGA SALE! 50% OFF ON ALL PRODUCTS</h4>
+        <p>Limited Time Offer</p>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>New Fashion Collection</h1>
+        <p>Discover Your Style With Our Latest Collection</p>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+
+        <h2>Our Products</h2>
+        <p>Explore Our Latest Fashion Collection</p>
+
+        <div class="product-container">
+
+            <!-- Product 1 -->
+            <div class="card">
+                <button id="b1">FadeToggle...</button>
+                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500" alt="Premium T-Shirt" id="d1">
+
+                <h3>T-Shirt</h3>
+                <p class="price">Rs. 1500</p>
+                <p class="description">Premium quality cotton T-shirt.</p>
+
+                <p class="more">
+                    Comfortable cotton fabric with a stylish design.
+                    Perfect for everyday wear.
+                </p>
+
+                <button class="read">Read More ↓</button>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="card">
+                <button id="b2">FadeToggle...</button>
+                <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=500" alt="Denim Jeans" id="d2">
+
+                <h3>Denim Jeans</h3>
+                <p class="price">Rs. 2500</p>
+                <p class="description">Stylish and comfortable denim jeans.</p>
+
+                <p class="more">
+                    High quality denim jeans with a modern fit.
+                    Perfect for casual outfits.
+                </p>
+
+                <button class="read">Read More ↓</button>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="card">
+                <button id="b3">FadeToggle...</button>
+                <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500" alt="Fashion Shoes" id="d3">
+
+                <h3>Fashion Shoes</h3>
+                <p class="price">Rs. 3500</p>
+                <p class="description">Latest stylish fashion shoes.</p>
+
+                <p class="more">
+                    Modern footwear with a fashionable design.
+                    Suitable for special occasions.
+                </p>
+
+                <button class="read">Read More ↓</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h3>Fashion Store</h3>
+        <p>Thank you for visiting our store!</p>
+        <p>Contact: fashionstore@gmail.com</p>
+        <p>© 2026 Fashion Store. All Rights Reserved.</p>
+    </footer>
+
+    <!-- jQuery -->
+    <script>
+        $(document).ready(function () {
+
+            // Close Sale Banner
+            $("#btn1").click(function () {
+                $("#sale").slideUp(500);
+            });
+
+            // Read More Buttons
+            $(".read").click(function () {
+
+                let text = $(this).prev();
+
+                text.slideToggle(1000);
+
+                if ($(this).text() == "Read More ↓") {
+                    $(this).text("Read Less ↑");
+                } else {
+                    $(this).text("Read More ↓");
+                }
+
+            });
+
+            // Categories Toggle
+            $("#categoryBtn").click(function () {
+                $("#categories").slideToggle(500);
+            });
+
+            $("#b1").click(function () {
+               $("#d1").fadeToggle(5000)
+
+            })
+
+             $("#b2").click(function () {
+               $("#d2").fadeToggle(5000)
+
+            })
+
+             $("#b3").click(function () {
+               $("#d3").fadeToggle(5000)
+
+            })
+
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Age Calculator</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: linear-gradient(135deg, #090e29, #171b46, #30245c);
+    color: white;
+}
+
+.container {
+    width: 100%;
+    max-width: 750px;
+    padding: 40px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.header h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+    background: linear-gradient(90deg, #55e7ff, #c18aff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.header p {
+    color: #c3c8e5;
+    font-size: 15px;
+}
+
+.input-section {
+    margin-bottom: 25px;
+}
+
+.input-section label {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #e1e5ff;
+}
+
+input[type="date"] {
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.1);
+    color: white;
+    outline: none;
+    font-size: 16px;
+    color-scheme: dark;
+}
+
+input:focus {
+    border-color: #55e7ff;
+    box-shadow: 0 0 15px rgba(85,231,255,0.2);
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #32c9e8, #8b5cf6);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(85,231,255,0.3);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+#message {
+    text-align: center;
+    color: #ffaaaa;
+    margin-top: 15px;
+}
+
+.result-section {
+    display: none;
+    margin-top: 35px;
+}
+
+.result-section h2 {
+    text-align: center;
+    margin-bottom: 22px;
+    font-size: 23px;
+    color: #55e7ff;
+}
+
+.results {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.result-card {
+    padding: 22px 10px;
+    text-align: center;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: 0.3s;
+}
+
+.result-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255,255,255,0.15);
+}
+
+.result-card h3 {
+    font-size: 30px;
+    color: #55e7ff;
+    margin-bottom: 8px;
+}
+
+.result-card p {
+    font-size: 14px;
+    color: #c3c8e5;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #9299c2;
+    font-size: 13px;
+}
+
+@media(max-width: 550px) {
+    .container {
+        padding: 25px 18px;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .results {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="icon">🎂</div>
+        <h1>Age Calculator</h1>
+        <p>Discover your exact age in years, months, days and time.</p>
+    </div>
+
+    <div class="input-section">
+        <label for="b1">📅 Enter Your Date of Birth</label>
+        <input type="date" id="b1">
+    </div>
+
+    <button onclick="calculation()">Calculate My Age ✨</button>
+
+    <p id="message"></p>
+
+    <div class="result-section" id="result">
+
+        <h2>Your Exact Age</h2>
+
+        <div class="results">
+
+            <div class="result-card">
+                <h3 id="year">0</h3>
+                <p>Years</p>
+            </div>
+
+            <div class="result-card">
+                <h3 id="month">0</h3>
+                <p>Months</p>
+            </div>
+
+            <div class="result-card">
+                <h3 id="day">0</h3>
+                <p>Days</p>
+            </div>
+
+            <div class="result-card">
+                <h3 id="hours">0</h3>
+                <p>Hours</p>
+            </div>
+
+            <div class="result-card">
+                <h3 id="minutes">0</h3>
+                <p>Minutes</p>
+            </div>
+
+            <div class="result-card">
+                <h3 id="seconds">0</h3>
+                <p>Seconds</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer">
+        Made by ❤️ | Sudais Abbasi...
+    </div>
+
+</div>
+
+<script>
+
+function calculation() {
+
+    let input = document.getElementById("b1").value;
+    let message = document.getElementById("message");
+    let result = document.getElementById("result");
+
+    if (!input) {
+        message.innerText = "Please select your date of birth!";
+        result.style.display = "none";
+        return;
+    }
+
+    let dob = new Date(input + "T00:00:00");
+    let today = new Date();
+
+    if (dob > today) {
+        message.innerText = "Date of birth cannot be in the future!";
+        result.style.display = "none";
+        return;
+    }
+
+    message.innerText = "";
+
+    let year = today.getFullYear() - dob.getFullYear();
+    let month = today.getMonth() - dob.getMonth();
+    let day = today.getDate() - dob.getDate();
+
+    let hours = today.getHours() - dob.getHours();
+    let minutes = today.getMinutes() - dob.getMinutes();
+    let seconds = today.getSeconds() - dob.getSeconds();
+
+    if (seconds < 0) {
+        minutes--;
+        seconds += 60;
+    }
+
+    if (minutes < 0) {
+        hours--;
+        minutes += 60;
+    }
+
+    if (hours < 0) {
+        day--;
+        hours += 24;
+    }
+
+    if (day < 0) {
+        month--;
+
+        let previousMonth = new Date(
+            today.getFullYear(),
+            today.getMonth(),
+            0
+        );
+
+        day += previousMonth.getDate();
+    }
+
+    if (month < 0) {
+        year--;
+        month += 12;
+    }
+
+    document.getElementById("year").innerText = year;
+    document.getElementById("month").innerText = month;
+    document.getElementById("day").innerText = day;
+    document.getElementById("hours").innerText = hours;
+    document.getElementById("minutes").innerText = minutes;
+    document.getElementById("seconds").innerText = seconds;
+
+    result.style.display = "block";
+}
+
+</script>
+
+</body>
+</html>
